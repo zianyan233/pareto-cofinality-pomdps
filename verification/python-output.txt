@@ -1,0 +1,5 @@
+strict elimination vs exact simplex vertices: {'attainable': 1584, 'feasible': 2929, 'maximal': 786, 'probes': 1954, 'systems': 7509}
+ordered-coordinate flags=5913; dimensions=1..7; positive weight checks=81
+bounded-search and delayed-cash identities=900
+PASS
+PASS: exact profile, maximality, scalar flag, and bounded-search fixtures.

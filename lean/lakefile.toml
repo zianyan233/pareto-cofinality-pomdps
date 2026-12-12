@@ -1,0 +1,13 @@
+name = "pareto_fibres"
+version = "1.0.0"
+defaultTargets = ["ParetoFibres"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "ParetoFibres"
+roots = ["Barrier","Unclosed","Clipping","Profile","Series","Strata","Flags","Axes","Signed","Cofinal","Radial","Escape","FaceTest","SharpFlag","Countdown"]
+leanOptions = {warningAsError = true}

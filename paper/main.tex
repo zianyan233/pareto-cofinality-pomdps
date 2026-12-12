@@ -1,0 +1,242 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Pareto Cofinality in Partially Observable Markov Decision Processes},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\fref}[2]{\href{#1}{#2}}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\act}{\mathcal A}
+\newcommand{\capw}{\mathcal W}
+\newcommand{\good}{\mathcal G}
+\newcommand{\res}{\mathcal R}
+\newcommand{\kk}{K}
+\newcommand{\Pay}{\operatorname{Pay}}
+\newcommand{\Ach}{\operatorname{Ach}}
+\newcommand{\rbar}{\overline{\mathbb R}}
+\newcommand{\qend}{\hfill\(\square\)}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\vis}{\operatorname{Vis}}
+\newcommand{\vpay}{\mathcal Y}
+\newcommand{\ord}{\mathrm{lex}}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cflag}{\mathrm{Flag}}
+\newcommand{\ssign}{\sg}
+\newcommand{\B}{\mathcal B}
+\newcommand{\fdata}{\mathcal D}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Pareto cofinality}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Markov decision processes\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}\par
+\vspace{5pt}
+{\huge\color{ink}\bfseries Pareto Cofinality in Partially Observable\\[4pt]Markov Decision Processes}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+
+\lead{Abstract.} When does every achievable threshold lie below a Pareto-optimal expected payoff? We give a necessary and sufficient condition using only pure expected vectors. The condition works for countable partially observable Markov decision processes, including payoffs with infinite expectations. It uses ordinary finite-dimensional convex hulls, scalar growth on individual faces, and at most \(d\) successive linear optimizations per flag for \(d\) objectives. Neither a closure nor an optimization over probability laws occurs in the test. The depth bound is sharp. The criterion is decidable from semialgebraic pure data, but the corresponding index problem is already \(\Sigma^0_2\)-complete for a particular family of continuous, universally integrable payoffs on a fixed two-state process.
+
+\sct{1}{The question}
+Main and Randour \cite[\S7, p.\ 68:23]{lics} ask for a characterization of the payoffs for which every achievable vector is dominated by a Pareto-optimal payoff. We call this \emph{Pareto cofinality}. Throughout, domination is weak. Strict improvement means weak domination with inequality in at least one coordinate.
+
+Fix one initial state of a POMDP as in \cite[\S2]{lics}. States, actions and observations are countable. Enabled action sets are nonempty and depend only on the observation. Policies use the full history of observations and chosen actions. A pure policy chooses one enabled action at each history. Put \(D=\{1,\ldots,d\}\), \(1\le d<\infty\). Each payoff \(f_i\) is a measurable function of the play with values in \(\rbar=[-\infty,+\infty]\). It has an \emph{unambiguous} expectation from every start under every policy: at least one of its positive and negative parts has finite integral. This is the standing domain of \cite[\S3]{lics}. We impose no topological regularity.
+
+Let \(Y\subseteq\rbar^D\) consist of the expected vectors of all behavioural policies. A threshold \(q\in\rbar^D\) is achievable if \(q\le y\) for some \(y\in Y\), in coordinate order. A Pareto payoff is a maximal element of \(Y\). To characterize cofinality at every state, apply our test at each state separately.
+
+\lead{Why exact attainment matters.} In the integrable case \(Y\) is the ordinary convex hull of the pure image \cite[Thm.\ 7]{lics}. With infinite expectations, the approximation theorem \cite[Thm.\ 14]{lics} does not specify which points in the closure are attained. The distinction is essential: for the two pure vectors \((0,+\infty),(1,0)\), the entire infinite part of \(Y\) is \([0,1)\times\{+\infty\}\). It has no maximal member and none is dominated by \((1,0)\). Adding just the missing endpoint changes the answer without changing the closure.
+
+\newpage
+\sct{2}{A criterion in pure coordinates}
+For each coordinate choose a sign \(\sg_i\in\{1,-1\}\) and a real shift \(b_i\) so that the pure data
+\[
+ H_i(\omega)=\sg_i\,\EE^\omega f_i+b_i\ \in [0,\infty]
+\]
+are nonnegative for all pure policies \(\omega\). Such a choice always exists (\S3); either choice works when both are possible. Write \(\Omega\) for the pure policies. Only their value table \(H\) is needed, not multiplicities or a parametrization. Return to ordered payoff coordinates by multiplying by the signs; this leaves only a fixed translation of \(Y\).
+
+\lead{Step 1. Real sections.} For each \(S\subseteq D\) put \(J=D\mathbin{\backslash} S\), and retain \(\Omega_S=\{\omega:H_j(\omega)<\infty\text{ for all } j\in J\}\). On it write \(F=H_J\), \(G=H_S\), and let \(P=\co F(\Omega_S)\subseteq\R^J\). For \(a\in P\) define
+\[
+ \vis_P(a)=\{v\in P:\ a+r(a-v)\in P\ \text{for some }r>0\}.
+\]
+This is the face visible through \(a\); the displayed formula is the definition. Compute the section \(C_S\subseteq\R^J\) by retaining \(x=\sg_J a\) (coordinatewise multiplication) exactly when \(a\in P\) and
+\[
+ \sup_{\omega\in\Omega_S:\ F(\omega)\in\vis_P(a)}
+ \frac{G_i(\omega)}{1+\|F(\omega)-a\|_\infty}=+\infty
+ \quad\text{for every }i\in S. \tag{1}
+\]
+An infinite numerator is allowed. Different coordinates may use different witnesses. For \(J=\varnothing\), the empty tuple has norm zero; an empty pure pool always gives an empty section. Attach \(\sg_i\infty\) at \(i\in S\), leaving \(x\) unchanged elsewhere; call this vector \(L_S x\).
+
+\lead{Step 2. Linear flags.} For a real set \(C\subseteq\R^J\), retain in \(\cflag(C)\) all \(x\in C\) for which there is a list \(W\) of at most \(|J|\) real linear functionals satisfying
+\[
+ W e_j>_{\ord}0\ \ (j\in J),\qquad W(v-x)\le_{\ord}0\ \ (v\in C). \tag{2}
+\]
+Here \(Wv\) is the ordered vector of scores. Thus one maximizes each successive score over the previous exact maximizers. The empty list suffices in dimension zero.
+
+\lead{Step 3. Projection and coverage.} For \(B\subseteq\R^{D\mathbin{\backslash} T}\) write
+\(P_{ST}(B)=\{x:\exists y\in B,\ L_Sx\le L_Ty\}\). Unless the fixed infinity signs permit the comparison this is empty. Otherwise project onto jointly finite coordinates, take the downward closure and leave unused coordinates free. Set
+\[
+ B_S=\cflag(C_S)\mathbin{\backslash}\bigcup_{T\ne S}P_{ST}(C_T).
+\]
+
+\lead{Theorem 1.} Pareto cofinality holds if and only if
+\[
+ \boxed{\quad C_S\ \subseteq\ \bigcup_{T\subseteq D}P_{ST}(B_T)\quad\text{for every }S\subseteq D.\quad} \tag{3}
+\]
+The \(C_S\) are convex. After the fixed translation, \(\bigcup_S L_S C_S\) is the exact expected set and \(\bigcup_S L_S B_S\) its Pareto set. Every expected vector admits a countably supported mixture of pure policies.
+
+\newpage
+\sct{3}{Probability laws and exact finite fibres}
+\lead{Reduction to a nonnegative table.} By the fixed-start form of Kuhn's theorem in \cite[\S2]{lics}, the laws of plays from behavioural policies coincide with those from arbitrary probability measures \(\mu\) on \(\Omega\). The latter has the product sigma algebra; singletons are measurable since the history set is countable. For a nonnegative measurable payoff \(u\), the indicator identity \cite[Eq.\ (2.1)]{lics} and monotone convergence give measurability of \(\omega\mapsto\EE^\omega u\) and
+\[
+ \EE^\mu u=\int_\Omega\EE^\omega u\,d\mu.
+\]
+Here the superscript \(\mu\) denotes the induced law of plays. At least one of \(f_i^+\), \(f_i^-\) has finite integral under \emph{every} law from the chosen start. Otherwise a half-and-half mixture of the two offending laws contradicts unambiguity. That part has a uniform finite bound by \cite[Lem.\ 2]{lics}, or by mixing laws with expectations above \(2^k\) using weights \(2^{-k}\), \(k\ge1\).
+
+Choose the sign so the negative part of \(\sg_i f_i\) has such a bound. A shift by that bound works. In fact \emph{any} choice giving nonnegative \(H_i\) works: if that orientation's opposite part were unbounded, its other part would be uniformly bounded by the preceding argument, contradicting the pure lower bound (use the integral identity on each part). Consequently
+\[
+ \sg_i\EE^\mu f_i+b_i=\int_\Omega H_i\,d\mu. \tag{4}
+\]
+This also covers coordinates identically infinite with one sign. In the returned order the translation is \(y_i\mapsto y_i+\sg_i b_i\); it preserves comparisons and cofinality. A law with finite means on \(J\) is concentrated on the measurable set \(\Omega_S\), and any law there pushes forward to one on \(\Omega\).
+
+\lead{Lemma 2 (barycentres without closure).} If an integrable random vector \(X\) in a finite-dimensional real space lies almost surely in a set \(A\), then \(a=\EE X\in C=\co A\). More precisely, \(X\in\vis_C(a)\) almost surely.
+
+\emph{Proof.} Choose a linear subspace \(V\) of smallest dimension carrying \(X-a\) almost surely. We claim that \(0\) is interior to \(K=\{v\in V:a+v\in C\}\) in \(V\). If not, there is a nonzero linear functional \(\ell\) on \(V\) with \(\ell(K)\le0\). Indeed, when \(K\) has interior use weak separation of its interior from zero and convexity; if not, \(K\) lies in a proper affine subspace and a suitably signed functional is constant nonpositive there. Extend \(\ell\) linearly to the ambient space. Then \(\ell(X-a)\le0\) has mean zero, so vanishes almost surely, contradicting minimality. Thus \(a\in C\); every \(v\in V\) admits a small positive multiple of \(-v\) in \(K\), proving the final assertion for \(v=X-a\). The argument uses a full-measure carrier and does not require \(A\) or its hull to be Borel.\qend
+
+\newpage
+\sct{4}{Which infinite coordinates can coexist?}
+Fix a profile and work on \(\Omega_S\). Write \(a\) for the desired finite means in nonnegative coordinates. A law realizes this profile if \(\EE F=a\) and \(\EE G_i=\infty\) for all \(i\in S\).
+
+\lead{Lemma 3 (finite fibres).} Such a law exists if and only if for every \(M>0\) there is a probability list on at most \(d+1\) pure points and there are integer caps \(N_i\ge0\) such that
+\[
+ \sum_\omega p_\omega F(\omega)=a,\qquad
+ \sum_\omega p_\omega\min(G_i(\omega),N_i)> M \quad(i\in S). \tag{5}
+\]
+In particular the finite coordinates need no approximation.
+
+\emph{Proof.} For a realizing law, choose the caps by monotone convergence. Apply Lemma~2 to the joint vector of finite and clipped coordinates, and Carathéodory's theorem \cite[Thm.\ 17.1]{rock}. Conversely take the lists for \(M=2^k\), \(k=1,2,\ldots\), with probabilities \(2^{-k}\). Each finite mean stays exactly as prescribed. Each infinite coordinate contributes at least one at every level to the mixed integral. All quantities are nonnegative, so there is no exchange of conditionally convergent series.\qend
+
+\lead{Lemma 4 (single-point criterion).} A law realizes the profile if and only if \(a\in P\) and (1) holds.
+
+\emph{Proof.} For necessity apply Lemma~2 to \(F\). It belongs to \(\vis_P(a)\) almost surely and \(1+\|F-a\|_\infty\) has finite integral. If a quotient in (1) were bounded there, that coordinate would have finite integral.
+
+Conversely let \(V\) be the span of \(a-v\) for \(v\in\vis_P(a)\). Then \(a\) is interior to \(P\cap(a+V)\) relative to \(a+V\). Otherwise the separator used in Lemma~2 would vanish on every generator: \(v-a\) and a strictly positive multiple of \(a-v\) both belong to \((P-a)\cap V\). This contradicts nonzero separation. Take an open ball of radius \(\rho>0\) in this section. Put \(c=\min(\rho,1)/4\). For any visible \(v\), take
+\[
+ t=\frac{c}{1+\|a-v\|_\infty},\qquad
+ z=a+\frac{t}{1-t}(a-v).
+\]
+Here \(0<t<1/2\) and \(\|z-a\|_\infty<2c<\rho\), so \(z\in P\) and \(a=tv+(1-t)z\). For each \(i\), choose \(v=F(\omega)\) making the quotient in (1) larger than \(M/c\). Give \(\omega\) mass \(t\) and implement \(z\) by a finite list. This keeps the mean \(a\) and makes the \(i\)th score exceed \(M\). Average one such list per \(i\), using threshold \(|S|M\) before averaging. Clip the finite list at large enough levels and apply Carathéodory as in Lemma~3. For \(S=\varnothing\) the ordinary hull suffices.\qend
+
+It follows from (4) and Lemma~4 that the sections in Theorem~1 give the exact expected set. Mixing two laws in the same section preserves its prescribed infinities, so each \(C_S\) is convex. Lemma~3 proves countable sufficiency.
+
+\newpage
+\sct{5}{Flags without a closedness hypothesis}
+Sequential linear maximization is a classical way to separate Pareto optima: see Che, Kim, Kojima and Ryan \cite[Thm.\ 1]{near} for closed convex utility sets. Our sections need not be closed or bounded. We include a dimension argument so that no regularity of a projected face has to be assumed.
+
+\lead{Lemma 5.} For any convex set \(C\subseteq\R^J\), \(\cflag(C)\) equals its set of maximal elements.
+
+\emph{Proof.} A flag satisfying (2) excludes a strict dominator. Indeed any nonzero nonnegative vector is a nonnegative combination of the unit vectors with at least one positive coefficient. Its score is lexicographically positive: at the earliest nonzero row among the used columns there is a positive sum without negative terms.
+
+Now let \(x\) be maximal. Put \(K=C-x-\R_+^J\). This convex set contains \(0\) and each \(-e_j\), but it contains no strictly positive multiple of any \(e_j\). Start with \(V=\R^J\). Whenever \(V\) contains some \(e_j\), zero is not interior to \(K\cap V\) in \(V\); otherwise a positive multiple of that unit vector would belong to \(K\). Choose a nonzero linear functional on \(V\) nonpositive on \(K\cap V\), as in Lemma~2, extend it to a linear functional \(\ell\) on \(\R^J\), and append it to the flag. Replace \(V\) by \(V\cap\ker\ell\).
+
+Each step strictly lowers dimension. Every element of \(K\) either has a negative first nonzero score or remains in every current \(V\). As long as \(e_j\) remains in \(V\), the presence of \(-e_j\) ensures \(\ell(e_j)\ge0\). At its removal the inequality is strict. The process stops in at most \(|J|\) steps with no unit vector remaining. This proves both parts of (2), also for \(J=\varnothing\).\qend
+
+Only the first nonzero entry of each column needs to be positive. If nonnegative rows are preferred, successively add sufficiently large positive multiples of the sum of previous adjusted rows to the next one. A negative coefficient can occur only where an earlier coefficient was positive. The resulting triangular row operation leaves all lexicographic comparisons unchanged.
+
+\lead{Proof of Theorem 1.} Within one section the map \(x\mapsto L_Sx\) preserves and reflects order. The flag test therefore excludes precisely the same-profile strict dominators. Vectors with different profiles can never agree: one is finite and the other infinite in at least one coordinate. Any weak domination from a different profile is thus already strict. Subtracting their projections leaves precisely the global Pareto vectors. Every expected vector is itself an achievable threshold, and an arbitrary achievable threshold is below some expected vector. Transitivity now gives exactly (3).\qend
+
+\lead{Finite expectations.} With only the all-finite profile, each successive optimization may be performed on the pure set itself and its terminal slice then convexified. Indeed, a linear form attains its supremum at a finite convex combination only if each positive-weight term attains that supremum. What must be covered in (3), however, is the full convex hull, not just the pure points.
+
+\newpage
+\sct{6}{Sharpness and boundary cases}
+\lead{All \(d\) scores can be necessary.} With indices \(1,\ldots,d\) consider
+\[
+ A=\{0\}\ \cup\
+ \{\,n^{-1}e_i-n^{-2}e_{i+1}:1\le i<d,\ n=1,2,\ldots\,\}.
+\]
+The origin is maximal in \(\co A\). Every nonzero generator's last nonzero coordinate is negative; the same is true for any positive combination of nonzero generators, by taking the largest occupied index. The descending coordinate flag \(e_d^*,\ldots,e_1^*\) certifies zero. For any certifying flag let \(r_i\) denote the first row seeing \(e_i\). If \(r_i\le r_{i+1}\), earlier rows vanish on both columns, and at \(r_i\) the term of size \(1/n\) has positive coefficient. It dominates the other term for large \(n\), contradicting (2). Thus \(r_1>r_2>\cdots>r_d\). This bound is for (2), not a lower bound on every possible algorithm.
+
+These pure data arise even with a bounded continuous payoff in a one-state MDP with two actions. For \(d\ge2\) enumerate the nonzero generators by increasing \(n\), breaking ties by \(i\). Output generator \(k+1\) on a word beginning with \(k\) ones followed by zero, and zero on the all-ones word. The outputs converge to zero with \(k\); all other words have a determining prefix. For \(d=1\), use the zero payoff.
+
+\lead{The denominator in (1).} For \(A=\{(n,n):n\ge0\}\), the second coordinate is unbounded on the visible face at every strictly positive first mean. But it cannot have infinite mean there. Replacing \(n\) in the second coordinate by \(n^2\) permits an infinite second mean for each such first mean. At first mean zero only the origin is visible, so neither table permits it. Both tables arise from the number of initial ones before the first zero in the binary model above, assigning zero on the all-ones word. These payoffs are nonnegative and measurable.
+
+More generally, a feasible point of a section has a \emph{finite} implementation exactly when for every \(i\in S\) some visible pure point already has \(G_i=\infty\). Necessity follows by inspecting the positive weights and using Lemma~2. Sufficiency follows by correcting each such point to the same finite mean as in Lemma~4 and then averaging. Thus countable support cannot in general be replaced by finite support.
+
+\lead{Pure points alone can miss a failure.} On \(0<t<1\) let \(p(t)=1-t^2\). Retain the graph except for an entire closed interval \([a,b]\subset(0,1)\), \(a<b\). Every retained point is exposed by a positive tangent objective. Yet at a fixed \(m\in(a,b)\), a chord across the gap with endpoints sufficiently near \(a,b\) has height greater than \(p(b)\). A dominator in the hull must have abscissa in \([m,b)\) and use both sides. By concavity, replacing the two sides by their conditional means only raises its height. Moving both resulting abscissae slightly inward while keeping the combined abscissa fixed strictly raises it, since the chord deficit at \(x\) equals \((x-l)(r-x)\) for endpoints \(l<x<r\). Thus no such dominator is maximal. One may use only rational parameters on the retained graph: for each side take inward rational abscissae, and realize the countable set by the first action of a countably branching one-state process.
+
+\newpage
+\sct{7}{What can be decided?}
+\lead{Semialgebraic data.} Suppose the pure image is given by real-closed-field formulas with rational or effectively given real algebraic coefficients, one for each pattern of infinite entries. Then Pareto cofinality is decidable. Signs and shifts can be found by real quantifier elimination. Membership in \(P\) uses at most \(|J|+1\) pure points by Carathéodory. Visibility uses one more such hull test. Formula (1) quantifies over a real threshold and a single pure point; infinity patterns give finite case splits, and the norm is a finite maximum. The length in (2) is bounded, and all lifting, subtraction and inclusion tests use only real quantifiers. These observations give a sentence to which the decision theorem for real closed fields \cite{tarski} applies. No claim is made that such an image description can be computed from an arbitrary payoff program.
+
+\lead{Theorem 6.} On a fixed two-state MDP with one continuous nonnegative universally integrable payoff, there is a family parametrized by primitive-recursive syntax for which the indices satisfying Pareto cofinality form a \(\Sigma^0_2\)-complete set under computable many-one reductions.
+
+\emph{Proof.} Start in the active state. Cash enters an absorbing state; wait stays active with probability \(1/2\), otherwise entering the same absorbing state. There only one action is enabled. For any unary primitive recursive function \(h\), pay respectively on cash and failed wait after \(n\) successful waits
+\[
+ c_n=n+1+2^n\left(1-\frac1{h(n)+1}\right),\qquad d_n=n.
+\]
+Pay \(+\infty\) on perpetual survival and zero from the absorbing start. All finite exits are isolated. After \(n\) successes the payoff is at least \(n\), giving extended continuity with an effective bound. A pure policy first cashing at date \(n\) has expectation
+\[
+ \sum_{k<n}\frac{k}{2^{k+1}}+\frac{c_n}{2^n}
+   =2-\frac1{h(n)+1}.
+\]
+Indeed the finite sum equals \(1-(n+1)/2^n\). Never cashing gives expectation one by passing to the limit in that sum; perpetual survival has probability zero. Thus every law has finite expectation bounded by two. By the scalar hull formula, a maximum exists exactly when \(h\) is bounded. For a scalar objective this is equivalent to cofinality. The absorbing start always satisfies it.
+
+Boundedness has the form \(\exists K\,\forall n,\ h(n)\le K\), with decidable matrix. For hardness start with any \(\Sigma^0_2\) predicate \(\exists i\,\forall j\,R(e,i,j)\) with primitive recursive matrix. This normal form suffices: for a recursive matrix instead, test the absence of a rejecting computation within the time supplied together with \(j\) by a pairing function. Output the primitive recursive code for
+\[
+ h_e(n)=\min\big(\{i\le n:\forall j\le n,\ R(e,i,j)\}\cup\{n+1\}\big).
+\]
+A true witness bounds this sequence. Without one, every finite collection of candidates is eventually refuted, so the sequence diverges. The transformation is effective and all output codes meet the promised conditions.\qend
+
+\newpage
+\sct{8}{Proof audit and reproducibility}
+\lead{Statement boundary.} The primary source of the problem is the proceedings version \cite[\S7]{lics}. The result concerns unrestricted history-dependent policies. It is not a finite-memory theorem, nor does it assume that a payoff is specified by a finite automaton. We use the mixed-policy correspondence in \cite[\S2]{lics}; the probability space of pure policies is a countable product of discrete choices. Both empty and full profiles and coordinates constantly equal to one infinity are allowed. Ties in scalar tests require exact attainment, not arbitrarily good approximation.
+
+\lead{Lean proof.} The development uses Lean~4.33.1 with Mathlib and works directly with arbitrary measurable spaces with measurable singletons. Its input is the nonnegative table of measurable functions from \S3 and a choice of signs. In namespace \texttt{Fibre}:
+\begin{itemize}
+\item \texttt{centre}, \texttt{exact\_hull} and \texttt{visible\_ae} prove the barycentre and carrier statements. \texttt{criterion} proves the clipped test; \texttt{small\_list} supplies the dimensional cardinality bound.
+\item \texttt{stratum\_escape}, \texttt{pay\_iff} and \texttt{countable\_enough} give the exact section formula and countable implementation. \texttt{certified\_iff}, \texttt{keep\_iff} and \texttt{main} prove the flag theorem and the cofinality criterion on extended vectors.
+\item \texttt{need\_all} and \texttt{tight} certify sharpness for the spike family. \texttt{Countdown.pure\_formula}, \texttt{Countdown.optimal} and \texttt{Countdown.reduction} check the scalar calculation, the hull's attainment condition and the bounded-search equivalence for an arbitrary predicate.
+\end{itemize}
+Kuhn's correspondence, the sign-and-translation reduction from play payoffs, POMDP implementations of examples, the quantifier-elimination argument and computability-theoretic coding are paper arguments, not claims of formalized metatheory.
+
+\lead{Independent checks.} The Python verifier compares strict Fourier--Motzkin elimination with rational vertex enumeration on 7,509 finite linear systems from profile and domination tests. It also checks 5,913 coordinate orders, 81 weighted comparisons and 900 exact search-and-payment identities. These checks concern specific instances, not the universal statements.
+
+\small
+\lead{Disclosure.} AI assistance was used to develop the arguments, formalization, verification and manuscript. This is a preprint, not a peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{lics} J.~C.~A. Main and M. Randour. Mixing Any Cocktail with Limited Ingredients: On the Structure of Payoff Sets in Multi-Objective POMDPs and Its Impact on Randomised Strategies. \emph{LICS 2026}, LIPIcs 380, 68:1--68:27.
+\href{https://doi.org/10.4230/LIPIcs.LICS.2026.68}{doi:10.4230/LIPIcs.LICS.2026.68}.
+\bibitem{near} Y.-K. Che, J. Kim, F. Kojima and C.~T. Ryan. “Near” Weighted Utilitarian Characterizations of Pareto Optima. \emph{Econometrica} 92(1):141--165, 2024.
+\href{https://doi.org/10.3982/ECTA18930}{doi:10.3982/ECTA18930}.
+\bibitem{rock} R.~T. Rockafellar. \emph{Convex Analysis}. Princeton University Press, 1970.
+\bibitem{tarski} A. Tarski. \emph{A Decision Method for Elementary Algebra and Geometry}. 2nd ed., University of California Press, 1951.
+\end{thebibliography}
+\end{document}

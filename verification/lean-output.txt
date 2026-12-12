@@ -1,0 +1,63 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Barrier
+'Fibre.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.barrier_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Unclosed
+'Fibre.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.exact_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Clipping
+'Fibre.atomic_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.clip_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Profile
+'Fibre.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.tester' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Series
+'Fibre.weights_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.weighted_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Strata
+'Fibre.stratum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.thin_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.stratum_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Flags
+'Fibre.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Axes
+'Fibre.Certified.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.certified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Signed
+'Fibre.attach_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.from_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.into_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.sheet_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.sheet_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.pay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cofinal
+'Fibre.keep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.countable_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Radial
+'Fibre.visible_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.can_spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Escape
+'Fibre.must_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.single_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.escape_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FaceTest
+'Fibre.face_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.stratum_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.small_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFlag
+'Fibre.precedence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.need_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Countdown
+'Fibre.Countdown.large_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.Countdown.pure_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.Countdown.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.Countdown.search_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre.Countdown.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 15 modules; 45 axiom reports; fresh local objects.

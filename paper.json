@@ -1,0 +1,13 @@
+{
+  "title": "Pareto Cofinality in Partially Observable Markov Decision Processes",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "date": "2026-12-13",
+  "abstract": "An exact pure-vector criterion characterizes when every achievable payoff is dominated by a Pareto-optimal one in countable POMDPs, including infinite expectations. This is not a general decision procedure on payoff programs.",
+  "description": "An exact pure-vector criterion characterizes when every achievable payoff is dominated by a Pareto-optimal one in countable POMDPs, including infinite expectations. This is not a general decision procedure on payoff programs.",
+  "type": "preprint",
+  "status": "preprint",
+  "pdf": "paper/main.pdf",
+  "latex": "paper/main.tex"
+}

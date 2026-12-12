@@ -1,0 +1,35 @@
+{
+  "status": "SOLVED",
+  "headline": "An exact pure-vector characterization of Pareto cofinality in countable POMDPs, including infinite expectations.",
+  "source": "Main–Randour, LICS 2026, article 68, §7 p.68:23 (10.4230/LIPIcs.LICS.2026.68)",
+  "theorems": [
+    "Every expected vector, including a vector with infinite coordinates, has a countably supported implementation. Its profile is characterized by an ordinary convex hull and individual growth tests on a visible face.",
+    "Flags of at most d scalar scores detect maximal points of each real profile section. After removing points dominated from other profiles, a finite family of projection inclusions is necessary and sufficient for Pareto cofinality.",
+    "Depth d can be necessary for these flags. The criterion is decidable on supplied semialgebraic pure data, while a primitive-recursive family of continuous universally integrable payoffs on a fixed two-state process has a Σ⁰₂-complete cofinality index set."
+  ],
+  "lean_files": [
+    "lean/Barrier.lean",
+    "lean/Unclosed.lean",
+    "lean/Clipping.lean",
+    "lean/Profile.lean",
+    "lean/Series.lean",
+    "lean/Strata.lean",
+    "lean/Flags.lean",
+    "lean/Axes.lean",
+    "lean/Signed.lean",
+    "lean/Cofinal.lean",
+    "lean/Radial.lean",
+    "lean/Escape.lean",
+    "lean/FaceTest.lean",
+    "lean/SharpFlag.lean",
+    "lean/Countdown.lean"
+  ],
+  "lean_scope": "Fibre.main, the face and support criteria, sharp flag and scalar-search reductions on signed nonnegative pure data. There are 45 standard-only axiom probes. The link from POMDPs to pure-policy laws, orientation argument, example machines, quantifier elimination and metatheoretic coding are separate paper arguments.",
+  "verify_cmd": [
+    "sha256sum -c SHA256SUMS",
+    "bash verification/python.sh",
+    "(cd lean && lake exe cache get $(awk '/^import Mathlib[.]/{print $2}' *.lean | sort -u) && lake build)",
+    "bash verification/lean.sh"
+  ],
+  "disposition": "Preprint. This is not a uniform decision algorithm on arbitrary payoff programs."
+}
