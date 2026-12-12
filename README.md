@@ -1,5 +1,7 @@
 # Pareto Cofinality in Partially Observable Markov Decision Processes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135872.svg)](https://doi.org/10.5281/zenodo.25135872)
+
 **Yuanhongde Wang · Preprint · 13 December 2026**
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Main theorem](lean/Cofinal.lean) · [Face criterion](lean/FaceTest.lean) · [Proof log](verification/lean-output.txt) · [Exact tests](verification/exact.py)
